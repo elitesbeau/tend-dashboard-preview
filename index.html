@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tend · Dashboard swap — Before / After</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#FAF9F5; --bg-2:#F4F1EA; --bg-3:#EBE7DC;
+    --fg:#1F1E1B; --fg-dim:rgba(31,30,27,0.66); --fg-mute:rgba(31,30,27,0.42);
+    --line:rgba(31,30,27,0.08); --line-2:rgba(31,30,27,0.18);
+    --accent:#E5E9E0; --accent-ink:#1F1E1B; --accent-soft:rgba(229,233,224,0.45);
+    --amber:#B07A2E; --positive:#4A8762; --danger:#A8442C;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#2a2824;color:var(--fg);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;}
+
+  /* page chrome */
+  .page-head{max-width:1500px;margin:0 auto;padding:34px 32px 10px;color:#EDEAE2;}
+  .page-head .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#A7A294;margin:0 0 10px;}
+  .page-head h1{font-size:26px;font-weight:500;letter-spacing:-.02em;margin:0 0 8px;}
+  .page-head p{font-size:14px;line-height:1.6;color:#B8B3A6;margin:0;max-width:760px;}
+  .page-head .note{margin-top:14px;font-family:var(--mono);font-size:11px;color:#8f8a7e;letter-spacing:.04em;}
+
+  .grid{max-width:1500px;margin:0 auto;padding:18px 32px 60px;
+    display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start;}
+  @media(max-width:1100px){.grid{grid-template-columns:1fr}}
+
+  .panel{}
+  .panel-tag{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:#EDEAE2;}
+  .panel-tag .pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;}
+  .panel-tag .pill.before{background:rgba(168,68,44,.18);color:#E5A38F;border:1px solid rgba(168,68,44,.4);}
+  .panel-tag .pill.after{background:rgba(74,135,98,.18);color:#9FD3B0;border:1px solid rgba(74,135,98,.45);}
+  .panel-tag .desc{font-size:12.5px;color:#B8B3A6;}
+
+  /* fake browser frame */
+  .frame{background:var(--bg);border-radius:14px;overflow:hidden;
+    box-shadow:0 18px 60px rgba(0,0,0,.4);border:1px solid rgba(0,0,0,.5);
+    height:760px;display:flex;flex-direction:column;}
+  .frame .winbar{height:34px;background:var(--bg-2);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:7px;padding:0 13px;flex-shrink:0;}
+  .frame .winbar i{width:11px;height:11px;border-radius:50%;background:var(--line-2);display:block;}
+  .frame .winbar .url{margin-left:14px;font-family:var(--mono);font-size:10.5px;color:var(--fg-mute);}
+  .scroll{overflow-y:auto;flex:1;position:relative;}
+  .scroll::-webkit-scrollbar{width:8px}
+  .scroll::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+
+  /* shared app bar */
+  .app-bar{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;
+    border-bottom:1px solid var(--line);background:rgba(250,249,245,0.94);
+    position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);}
+  .app-bar .left,.app-bar .right{display:flex;align-items:center;gap:14px;}
+  .brand-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);
+    border-radius:6px;padding:5px 9px;border:0;font-weight:600;font-size:13px;color:var(--fg);font-family:var(--mono);}
+  .ws-tag{font-family:var(--mono);font-size:11px;color:var(--fg-mute);letter-spacing:.06em;
+    border-left:1px solid var(--line);padding-left:16px;}
+  .ws-tag strong{color:var(--fg);font-weight:500;}
+  .nav-pill{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--fg-mute);
+    padding:6px 13px;border:1px solid var(--line);border-radius:999px;text-decoration:none;}
+
+  /* ============ BEFORE — Jake editorial ============ */
+  .db{padding:30px 30px 60px;}
+  .db-hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:end;gap:30px;
+    padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:26px;}
+  .db-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--fg-mute);display:flex;align-items:center;gap:10px;margin-bottom:13px;}
+  .db-kicker .sep{color:var(--line-2);}
+  .db-hero h1{font-size:27px;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0 0 11px;}
+  .db-hero h1 .it{font-style:italic;background:var(--accent);padding:0 7px;border-radius:6px;font-weight:400;}
+  .db-hero .lede{font-size:13px;line-height:1.55;color:var(--fg-dim);margin:0;max-width:330px;}
+  .db-hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+  .db-bignum{font-family:var(--mono);font-size:46px;line-height:1;font-weight:500;letter-spacing:-.015em;}
+  .db-bignum-cap{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--fg-mute);text-align:right;}
+  .db-bignum-cap strong{color:var(--fg);}
+  .db-sec{margin:0 0 26px;}
+  .db-sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 14px;gap:16px;
+    padding-bottom:9px;border-bottom:1px solid var(--line);}
+  .db-sec-h h2{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--fg-mute);margin:0;}
+  .db-sec-h h2 .sec-label{color:var(--fg);margin:0 7px;}
+  .db-sec-h .meta{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--fg-mute);text-transform:uppercase;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line-2);
+    border-radius:14px;overflow:hidden;}
+  .kpi-tile{padding:16px 16px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:7px;}
+  .kpi-tile:last-child{border-right:0;}
+  .kpi-tile .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-mute);}
+  .kpi-tile .val{font-size:28px;font-weight:500;line-height:1;letter-spacing:-.01em;}
+  .kpi-tile .foot{font-size:11.5px;color:var(--fg-dim);}
+  .kpi-tile .foot.warm{color:var(--amber);}
+  .db-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;}
+  .appr-list,.sess-list{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;}
+  .appr-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:13px 16px;
+    border-bottom:1px solid var(--line);border-left:3px solid var(--amber);}
+  .appr-row:last-child{border-bottom:0;}
+  .appr-row .t{font-size:13px;font-weight:500;}
+  .appr-row .m{font-family:var(--mono);font-size:9.5px;color:var(--fg-mute);letter-spacing:.04em;margin-top:3px;}
+  .appr-row .go{color:var(--fg-mute);font-size:15px;}
+  .sess-card{padding:14px 16px;border-bottom:1px solid var(--line);}
+  .sess-card:last-child{border-bottom:0;}
+  .sess-card .cat{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-mute);}
+  .sess-card .st{font-size:14px;font-weight:500;margin:5px 0 4px;}
+  .sess-card .sd{font-size:12.5px;color:var(--fg-dim);line-height:1.45;}
+  .sess-card .sf{display:flex;justify-content:space-between;margin-top:9px;font-family:var(--mono);
+    font-size:9.5px;letter-spacing:.05em;color:var(--fg-mute);text-transform:uppercase;}
+  .sess-card .sf .need{color:var(--amber);}
+
+  /* ============ AFTER — Thomas companion feed ============ */
+  .feed{max-width:560px;margin:0 auto;padding:34px 26px 90px;}
+  .feed .greet{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0 0 30px;}
+  .sec-label-mono{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--fg-mute);margin:0 0 14px;display:flex;align-items:baseline;gap:11px;}
+  .sec-label-mono .ct{color:var(--fg);font-weight:500;}
+  .sec-label-mono .refresh{margin-left:auto;color:var(--fg-mute);letter-spacing:.08em;}
+  .feed-sec{margin-bottom:34px;}
+  .brief-card{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:22px;}
+  .brief-card p{font-size:14.5px;line-height:1.7;color:var(--fg-dim);margin:0 0 14px;}
+  .brief-card p:last-child{margin-bottom:0;}
+  .brief-card p .hl{color:var(--fg);font-weight:500;}
+  .hslide{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .att-card{background:var(--bg-2);border:1px solid var(--line-2);
+    border-left:3px solid var(--amber);border-radius:14px;padding:17px;}
+  .att-card .top{display:flex;justify-content:space-between;margin-bottom:10px;}
+  .att-card .badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);}
+  .att-card .src{font-family:var(--mono);font-size:9.5px;color:var(--fg-mute);}
+  .att-card .tt{font-size:14.5px;font-weight:500;line-height:1.35;margin:0 0 7px;}
+  .att-card .dd{font-size:12.5px;color:var(--fg-dim);line-height:1.5;margin:0 0 15px;}
+  .att-card .acts{display:flex;gap:8px;}
+  .att-card .acts button{flex:1;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+    text-transform:uppercase;padding:7px;border-radius:8px;cursor:pointer;border:1px solid var(--line);}
+  .att-card .acts .ap{background:var(--fg);color:var(--bg);border-color:var(--fg);}
+  .att-card .acts .rj{background:transparent;color:var(--fg-dim);}
+  .note-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:17px;}
+  .note-card .nb{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--fg-mute);margin-bottom:11px;}
+  .note-card .nt{font-size:14px;font-weight:500;line-height:1.35;margin:0 0 7px;}
+  .note-card .nbody{font-size:12.5px;color:var(--fg-dim);line-height:1.55;margin:0 0 14px;}
+  .note-card .pick{font-family:var(--mono);font-size:10.5px;color:var(--fg-dim);letter-spacing:.04em;}
+  .done-list{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden;}
+  .done-row{display:flex;align-items:center;gap:14px;padding:13px 18px;border-bottom:1px solid var(--line);}
+  .done-row:last-child{border-bottom:0;}
+  .done-row .dot{width:6px;height:6px;border-radius:50%;background:var(--positive);flex-shrink:0;}
+  .done-row .ds{font-size:13.5px;flex:1;}
+  .done-row .dw{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-mute);}
+  .glance{display:flex;flex-wrap:wrap;gap:16px 30px;}
+  .glance .k .gl{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-mute);}
+  .glance .k .gv{font-size:18px;font-weight:500;letter-spacing:-.01em;margin-top:5px;}
+  .glance .k .gd{font-family:var(--mono);font-size:9.5px;margin-top:3px;color:var(--positive);}
+  .closeday{padding-top:26px;border-top:1px solid var(--line);text-align:center;}
+  .closeday .cq{font-size:13px;color:var(--fg-dim);margin:0 0 14px;}
+  .closeday .cbtn{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--fg);background:var(--bg-2);border:1px solid var(--line-2);border-radius:999px;padding:11px 24px;}
+  .chat-pill{position:sticky;bottom:14px;margin:24px 14px 0;display:flex;align-items:center;gap:12px;
+    background:var(--bg-2);border:1px solid var(--line-2);border-radius:999px;padding:11px 18px;
+    box-shadow:0 6px 24px rgba(31,30,27,.1);}
+  .chat-pill input{flex:1;border:0;background:transparent;font-size:14.5px;color:var(--fg);outline:none;font-family:var(--sans);}
+  .chat-pill .send{width:34px;height:34px;border-radius:50%;background:var(--fg);color:var(--bg);
+    border:0;font-size:15px;display:flex;align-items:center;justify-content:center;}
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <p class="eyebrow">Tend · Dashboard swap — proposal preview</p>
+  <h1>Replacing Jake's dashboard with Thomas's — before / after</h1>
+  <p>Same business (Sarah · Miller &amp; Co), same Tend design language, same app bar. What changes is the <strong>information architecture</strong>: Jake's wide editorial business-intelligence layout becomes Thomas's narrow, calm AI-companion feed. Both panels below are faithful reconstructions of the real code — not new designs.</p>
+  <p class="note">LEFT = jakeh/tend-final · project/dashboard.html (current) &nbsp;→&nbsp; RIGHT = iterationlab-ai/tend-operator · DashboardView.tsx (dropped in "exactly")</p>
+</div>
+
+<div class="grid">
+
+  <!-- ============ BEFORE ============ -->
+  <div class="panel">
+    <div class="panel-tag"><span class="pill before">Before — Jake's</span><span class="desc">Editorial BI dashboard · 1200px · numbered sections</span></div>
+    <div class="frame">
+      <div class="winbar"><i></i><i></i><i></i><span class="url">tend.app/dashboard</span></div>
+      <div class="scroll">
+        <div class="app-bar">
+          <div class="left"><span class="brand-btn">t</span><span class="ws-tag"><strong>Miller &amp; Co</strong> · solo</span></div>
+          <div class="right"><a class="nav-pill">Data layer</a><a class="nav-pill">Settings</a></div>
+        </div>
+        <div class="db">
+          <div class="db-hero">
+            <div>
+              <div class="db-kicker">§ Dashboard <span class="sep">/</span> SUN MAY 17, 2026 <span class="sep">/</span> Your Daily Orientation</div>
+              <h1>Good morning, Sarah. <span class="it">Here's your day.</span></h1>
+              <p class="lede">Snapshot rebuilt at 8:14 AM. Click any session below to jump into the room.</p>
+            </div>
+            <div class="db-hero-right">
+              <div class="db-bignum">78%</div>
+              <div class="db-bignum-cap"><strong>Data coverage</strong> · 3 gaps flagged</div>
+            </div>
+          </div>
+
+          <div class="db-sec">
+            <div class="db-sec-h"><h2>§01 <span class="sec-label">Operating Snapshot</span></h2><span class="meta">SUN MAY 17</span></div>
+            <div class="kpi-grid">
+              <div class="kpi-tile"><span class="lbl">Runs this week</span><span class="val">8</span><span class="foot">+3 vs last week</span></div>
+              <div class="kpi-tile"><span class="lbl">Approvals pending</span><span class="val">6</span><span class="foot">Across 4 automations</span></div>
+              <div class="kpi-tile"><span class="lbl">Hours saved</span><span class="val">6.4</span><span class="foot">vs manual baseline</span></div>
+              <div class="kpi-tile"><span class="lbl">Data coverage</span><span class="val">78%</span><span class="foot warm">3 gaps flagged</span></div>
+            </div>
+          </div>
+
+          <div class="db-split">
+            <div class="db-sec">
+              <div class="db-sec-h"><h2>§02 <span class="sec-label">Approvals</span></h2><span class="meta">6 →</span></div>
+              <div class="appr-list">
+                <div class="appr-row"><div><div class="t">Halpern household · 3yr note</div><div class="m">ANNIVERSARY CADENCE · 6H</div></div><span class="go">→</span></div>
+                <div class="appr-row"><div><div class="t">Paterson household · 1yr note</div><div class="m">ANNIVERSARY CADENCE · 6H</div></div><span class="go">→</span></div>
+                <div class="appr-row"><div><div class="t">3★ Zillow review · owner call</div><div class="m">REVIEW WATCHER · 3D</div></div><span class="go">→</span></div>
+              </div>
+            </div>
+            <div class="db-sec">
+              <div class="db-sec-h"><h2>§03 <span class="sec-label">Live Sessions</span></h2><span class="meta">3 open</span></div>
+              <div class="sess-list">
+                <div class="sess-card"><div class="cat">Operations</div><div class="st">Q2 vendor sourcing</div><div class="sd">Skybridge bid in at $325, awaiting decision.</div><div class="sf"><span class="need">Decision needed</span><span>12m ago</span></div></div>
+                <div class="sess-card"><div class="cat">Operations</div><div class="st">Mueller pre-launch</div><div class="sd">Pricing review open. $639K rec.</div><div class="sf"><span class="need">Decision needed</span><span>Spawned 8:22</span></div></div>
+                <div class="sess-card"><div class="cat">Operations</div><div class="st">Past-client reactivation</div><div class="sd">8 drafts; Halperns held for call.</div><div class="sf"><span>Awaiting approval</span><span>3h ago</span></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="db-sec">
+            <div class="db-sec-h"><h2>§04 <span class="sec-label">Recent Landings</span></h2><span class="meta">LAST 24H · 9 RUNS</span></div>
+            <div class="appr-list">
+              <div class="appr-row" style="border-left-color:var(--positive)"><div><div class="t">Weekly performance digest sent</div><div class="m">REPORTING · 7:02 AM</div></div><span class="go" style="color:var(--positive)">✓</span></div>
+              <div class="appr-row" style="border-left-color:var(--positive)"><div><div class="t">12 leads scored &amp; routed</div><div class="m">LEAD ROUTER · 6:48 AM</div></div><span class="go" style="color:var(--positive)">✓</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ AFTER ============ -->
+  <div class="panel">
+    <div class="panel-tag"><span class="pill after">After — Thomas's</span><span class="desc">Calm AI-companion feed · 720px · chat-first</span></div>
+    <div class="frame">
+      <div class="winbar"><i></i><i></i><i></i><span class="url">tend.app/dashboard</span></div>
+      <div class="scroll">
+        <div class="app-bar">
+          <div class="left"><span class="brand-btn">t</span><span class="ws-tag"><strong>Miller &amp; Co</strong> · solo</span></div>
+          <div class="right"><a class="nav-pill">Settings ⚙</a></div>
+        </div>
+        <div class="feed">
+          <h1 class="greet">Good morning, Sarah</h1>
+
+          <div class="feed-sec">
+            <div class="sec-label-mono">Morning Brief<span class="refresh">Refresh</span></div>
+            <div class="brief-card">
+              <p>You've got <span class="hl">6 approvals</span> waiting and three live sessions that need a decision today. The <span class="hl">Mueller pre-launch</span> pricing review is the one I'd start with — the comps came back overnight and I've drafted a $639K recommendation.</p>
+              <p>The Skybridge vendor bid landed at $325, under your $340 ceiling, so that's an easy yes when you're ready. Everything else is routine — I've cleared 8 past-client drafts and held the Halperns for your call.</p>
+            </div>
+          </div>
+
+          <div class="feed-sec">
+            <div class="sec-label-mono">Needs Your Attention<span class="ct">3</span></div>
+            <div class="hslide">
+              <div class="att-card">
+                <div class="top"><span class="badge">Pricing</span><span class="src">Mueller pre-launch</span></div>
+                <div class="tt">Approve $639K list price?</div>
+                <div class="dd">Comps support $625–650K. Recommending $639K to leave negotiation room.</div>
+                <div class="acts"><button class="ap">Approve</button><button class="rj">Reject</button></div>
+              </div>
+              <div class="att-card">
+                <div class="top"><span class="badge">Vendor</span><span class="src">Q2 sourcing</span></div>
+                <div class="tt">Skybridge bid · $325</div>
+                <div class="dd">Under your $340 ceiling and 2 days faster than the alternate.</div>
+                <div class="acts"><button class="ap">Approve</button><button class="rj">Reject</button></div>
+              </div>
+              <div class="att-card">
+                <div class="top"><span class="badge">Review</span><span class="src">Review watcher</span></div>
+                <div class="tt">3★ Zillow review</div>
+                <div class="dd">Owner call recommended before a public reply goes out.</div>
+                <div class="acts"><button class="ap">Approve</button><button class="rj">Reject</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feed-sec">
+            <div class="sec-label-mono">Notes from Tend<span class="ct">2</span></div>
+            <div class="hslide">
+              <div class="note-card">
+                <div class="nb">⤷ Open thread</div>
+                <div class="nt">Halperns — anniversary call</div>
+                <div class="nbody">Held 8 drafts pending your call. Want me to schedule a reminder for Thursday?</div>
+                <div class="pick">Pick this up →</div>
+              </div>
+              <div class="note-card">
+                <div class="nb">◷ Follow-up</div>
+                <div class="nt">Paterson 1yr note</div>
+                <div class="nbody">Drafted and ready — just needs your sign-off in Approvals.</div>
+                <div class="pick">Pick this up →</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feed-sec">
+            <div class="sec-label-mono">Done While You Were Away<span class="ct">9</span></div>
+            <div class="done-list">
+              <div class="done-row"><span class="dot"></span><span class="ds">Weekly performance digest sent</span><span class="dw">Reporting</span></div>
+              <div class="done-row"><span class="dot"></span><span class="ds">12 leads scored &amp; routed</span><span class="dw">Lead router</span></div>
+              <div class="done-row"><span class="dot"></span><span class="ds">8 reactivation drafts prepared</span><span class="dw">Past clients</span></div>
+            </div>
+          </div>
+
+          <div class="feed-sec">
+            <div class="sec-label-mono">Your Business at a Glance<span style="color:var(--fg-mute)">▾</span></div>
+            <div class="glance">
+              <div class="k"><div class="gl">Runs / week</div><div class="gv">8</div><div class="gd">▲ +3</div></div>
+              <div class="k"><div class="gl">Approvals</div><div class="gv">6</div><div class="gd" style="color:var(--fg-mute)">4 automations</div></div>
+              <div class="k"><div class="gl">Hours saved</div><div class="gv">6.4</div><div class="gd">▲ steady</div></div>
+              <div class="k"><div class="gl">Data coverage</div><div class="gv">78%</div><div class="gd" style="color:var(--amber)">3 gaps</div></div>
+            </div>
+          </div>
+
+          <div class="closeday">
+            <p class="cq">Ready to wrap up for the day?</p>
+            <button class="cbtn">Close the day</button>
+          </div>
+        </div>
+        <div class="chat-pill">
+          <input placeholder="Ask Tend anything..." disabled>
+          <button class="send">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
